@@ -1,0 +1,104 @@
+# Emacs config directory.
+# Patterns starting with "/" match only at the top level, so generic names
+# like "history" can't hide a real file deeper in the tree.
+
+### Editor droppings
+# Backups, auto-saves, lock files
+*~
+\#*\#
+.#*
+/emacs-backup/
+/backups/
+/auto-save-list/
+/auto-save/
+
+### Compiled code
+*.elc
+*.eln
+/eln-cache/
+# Generated autoloads
+*-autoloads.el
+*loaddefs.el
+
+### Package managers
+# package.el / package-vc
+/elpa/
+/elpa-*/
+/package-quickstart.el
+# quelpa, elpaca, el-get
+/quelpa/
+/elpaca/
+/el-get/
+# straight.el: ignore everything except its lockfiles
+/straight/*
+!/straight/versions/
+
+### Downloaded or built binaries
+/tree-sitter/
+*.so
+*.dylib
+*.dll
+
+### Session state and history (often contains private paths or text)
+/history
+/savehist
+/recentf
+/places
+/saveplace
+/bookmarks
+/projects
+/projectile*
+/tramp
+/ido.last
+/smex-items
+/amx-items
+/desktop
+/.emacs.desktop*
+/.org-id-locations
+/org-clock-save.el
+/org-roam.db*
+/multisession/
+/transient/
+/url/
+/image-dired/
+/thumbs/
+/erc/
+/rcirc-logs/
+/eww-bookmarks
+/newsticker/
+/elfeed/
+/forge-database.sqlite*
+/server/
+/calc.el.lock
+# Only the state in eshell/; eshell/alias is config worth tracking
+/eshell/history
+/eshell/lastdir
+
+### Language servers, debuggers, caches
+/.cache/
+/.lsp-session-*
+/lsp/
+/workspace/
+/.dap-breakpoints
+/request/
+# no-littering's state directory; its etc/ holds config, so stays tracked
+/var/
+
+### Secrets
+/network-security.data
+/nsm-settings.el
+.authinfo*
+authinfo*
+.netrc
+*.pem
+*.key
+.env
+/secrets.el
+/private.el
+
+### OS files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
