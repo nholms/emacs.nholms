@@ -66,5 +66,5 @@
 ;; Olivetti: Set the window margins so your text is centered
 (use-package olivetti
   ;; Uncomment below to make olivetti-mode turn on automatically in certain modes
-  ; :hook ((markdown-mode . olivetti-mode))
+  :hook ((markdown-mode . olivetti-mode))
   )

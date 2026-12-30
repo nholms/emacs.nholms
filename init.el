@@ -45,8 +45,20 @@
 (with-eval-after-load 'package
   (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t))
 
+;; Visual Bell (Giant caution icon)
+;(setq visible-bell t)
+
+;; No bell function
+;(setq ring-bell-function #'ignore)
+
+;; Something more subtle... Flashes the mode line
+(use-package mode-line-bell
+  :ensure t
+  :config
+  (mode-line-bell-mode 1))
+
 ;; If you want to turn off the welcome screen, uncomment this
-;(setopt inhibit-splash-screen t)
+(setopt inhibit-splash-screen t)
 
 (setopt initial-major-mode 'fundamental-mode)  ; default mode for the *scratch* buffer
 (setopt display-time-default-load-average nil) ; this information is useless for most
@@ -97,7 +109,7 @@
 ;; Make all confirmation prompts use `y' or `n'. Default is for some
 ;; prompts to ask for a full `yes' or `no' when the operation is
 ;; potentially dangerous. Commented out to keep the safer behavior.
-; (setopt use-short-answers t)
+(setopt use-short-answers t)
 
 ;; Make right-click do something sensible and shift-drag behave better
 (when (display-graphic-p)
@@ -144,7 +156,7 @@ If the new path's directories does not exist, create them."
 
 ;; Show the help buffer after startup---makes it a little bit like nano.
 ;; You can open and dismiss this buffer with `C-h C-q'.
-(add-hook 'after-init-hook 'help-quick)
+;(add-hook 'after-init-hook 'help-quick)
 
 (setopt view-lossage-auto-refresh t)
 
@@ -181,7 +193,6 @@ If the new path's directories does not exist, create them."
 
 ;; Uncomment to get automatic inline completion previews
 ;(completion-preview-mode)
-
 
 (keymap-set minibuffer-mode-map "TAB" 'minibuffer-complete) ; TAB acts more like how it does in the shell
 
@@ -235,8 +246,8 @@ If the new path's directories does not exist, create them."
 
 ;; These are too personal to prescribe a default; uncomment and
 ;; configure according to your tastes
-;(setopt indent-tabs-mode nil) ; Only use spaces to perform indentation
-;(setopt tab-width 4)
+(setopt indent-tabs-mode nil) ; Only use spaces to perform indentation
+(setopt tab-width 4)
 
 ;; Misc. UI tweaks
 (blink-cursor-mode -1)                                ; Steady cursor
@@ -311,6 +322,16 @@ If the new path's directories does not exist, create them."
   :bind (:map global-map
               ("C-c C-t" . tab-bar-transient)))
 
+;; Move Emacs customization framework to another file
+(setq custom-file
+      (expand-file-name "custom.el" user-emacs-directory))
+
+(load custom-file 'noerror)
+
+;; Make Homebrew programs available to Emacs and its subprocesses.
+(add-to-list 'exec-path "/opt/homebrew/bin")
+(setenv "PATH" (concat "/opt/homebrew/bin:" (getenv "PATH")))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
 ;;;   Theme
@@ -327,56 +348,16 @@ If the new path's directories does not exist, create them."
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-;; Uncomment the (load-file …) lines or copy code from the extras/ elisp files
-;; as desired
-
 ;; UI/UX enhancements mostly focused on minibuffer and autocompletion interfaces
 ;; These ones are *strongly* recommended!
-;(load-file (expand-file-name "extras/base.el" user-emacs-directory))
-
-;; Packages for software development
-;(load-file (expand-file-name "extras/dev.el" user-emacs-directory))
-
-;; Vim-bindings in Emacs (evil-mode configuration)
-;(load-file (expand-file-name "extras/vim-like.el" user-emacs-directory))
+(load-file (expand-file-name "extras/base.el" user-emacs-directory))
 
 ;; Writing-focused packages (dictionary, spell-checking, etc.)
-;(load-file (expand-file-name "extras/writer.el" user-emacs-directory))
+(load-file (expand-file-name "extras/writer.el" user-emacs-directory))
 
 ;; Org-mode configuration
 ;; WARNING: need to customize things inside the elisp file before use! See
 ;; the file extras/org-intro.txt for help.
 ;(load-file (expand-file-name "extras/org.el" user-emacs-directory))
-
-;; Email configuration in Emacs
-;; WARNING: needs the `mu' program installed; see the elisp file for more
-;; details.
-;(load-file (expand-file-name "extras/email.el" user-emacs-directory))
-
-;; Tools for academic researchers
-;(load-file (expand-file-name "extras/researcher.el" user-emacs-directory))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;
-;;;   Built-in customization framework
-;;;
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages '()))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
-
- ;; This sets the default font for Emacs. Height is in 1/10 pt; configure as desired.
- ;; The example font listed here, Iosevka Output, is available here: https://codeberg.org/ashton314/iosevka-output
- ;; '(default ((t (:weight normal :height 130 :width expanded :family "Iosevka Output"))))
- )
 
 (setq gc-cons-threshold (or bedrock--initial-gc-threshold 800000))
