@@ -42,7 +42,7 @@
 (setq default-frame-alist '(
                             ;; You can turn off scroll bars by uncommenting these lines:
                             (vertical-scroll-bars . nil)
-                            ;;(horizontal-scroll-bars . nil)
+                            (horizontal-scroll-bars . nil)
                             (ns-appearance . dark)
                             (ns-transparent-titlebar . t)
 

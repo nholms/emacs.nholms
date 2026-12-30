@@ -24,8 +24,14 @@
 
 ;;; Guardrail
 
-(when (< emacs-major-version 31)
-  (error "Emacs Bedrock only works with Emacs 31 and newer; you have version %s" emacs-major-version))
+(when (< emacs-major-version 32)
+  (error "This Emacs configuration only works with Emacs 32 and newer; you have version %s" emacs-major-version))
+
+;; Background transparency
+(setf (alist-get 'alpha-background default-frame-alist) 0.95)
+(setf (alist-get 'ns-background-blur default-frame-alist) 40)
+(setf (alist-get 'ns-alpha-elements default-frame-alist)
+      '(ns-alpha-default ns-alpha-fringe))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
