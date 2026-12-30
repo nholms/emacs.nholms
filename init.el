@@ -52,6 +52,7 @@
 ;(setq ring-bell-function #'ignore)
 
 ;; Something more subtle... Flashes the mode line
+;; https://github.com/purcell/mode-line-bell
 (use-package mode-line-bell
   :ensure t
   :config
@@ -332,19 +333,13 @@ If the new path's directories does not exist, create them."
 (add-to-list 'exec-path "/opt/homebrew/bin")
 (setenv "PATH" (concat "/opt/homebrew/bin:" (getenv "PATH")))
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;
-;;;   Theme
-;;;
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-(use-package kanagawa-themes
+;; Theme
+(use-package tokyo-night
   :ensure t
   :init
-  (setq kanagawa-themes-comment-italic t
-        kanagawa-themes-keyword-italic t)
+  (setq tokyo-night-use-variable-pitch t)
   :config
-  (load-theme 'kanagawa-wave t))
+  (load-theme 'tokyo-night-moon t))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
